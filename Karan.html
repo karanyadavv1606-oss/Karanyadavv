@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karan Yadav - Luxury Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #f8f8fb;
+      color: #333;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      color: #2c2c2c;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .product-img img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .details {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .details h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .details p {
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e63946;
+      margin: 15px 0;
+    }
+    .options label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: 600;
+    }
+    .options select,
+    .options input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+    .btn {
+      background-color: #111;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+    .btn:hover {
+      background-color: #333;
+    }
+    .qr {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .qr img {
+      width: 180px;
+      margin-top: 10px;
+      border-radius: 12px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Luxury Smartwatch</h1>
+  </header>
+  <div class="container">
+    <div class="product-img">
+      <img src="https://i.imgur.com/N9Uevkb.png" alt="Luxury Watch">
+    </div>
+    <div class="details">
+      <h2>Premium Smartwatch (Stylish Metal Body)</h2>
+      <p>🔥 Bestseller of the Month</p>
+      <div class="price">₹1,499/- Only</div>
+      <div class="options">
+        <label for="payment">Choose Payment Option</label>
+        <select id="payment">
+          <option value="upi">Pay via UPI (Prepaid)</option>
+          <option value="cod">Cash on Delivery (₹5 Extra)</option>
+        </select>
+        <label for="name">Your Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" />
+        <label for="phone">Mobile Number</label>
+        <input type="text" id="phone" placeholder="Enter your mobile number" />
+        <label for="address">Full Address with Pincode</label>
+        <input type="text" id="address" placeholder="Enter full delivery address" />
+        <button class="btn" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>  <div class="qr">
+    <h3>Scan & Pay via UPI</h3>
+    <p>UPI ID: <strong>karanyadav951753@oksbi</strong></p>
+    <img src="https://i.imgur.com/FVr9oEy.png" alt="UPI QR Code">
+    <p>After payment, confirm your order on WhatsApp: <br><strong>7880506945</strong></p>
+  </div>  <footer>
+    &copy; 2025 Karan Yadav | All rights reserved.
+  </footer>  <script>
+    function placeOrder() {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const payment = document.getElementById('payment').value;
+      if (!name || !phone || !address) {
+        alert("Please fill all fields to place order.");
+        return;
+      }
+      let paymentText = payment === "cod" ? "Cash on Delivery (₹5 extra)" : "UPI (Prepaid)";
+      let message = `New Order\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${paymentText}`;
+      alert("Order placed successfully! Please contact Karan Yadav on WhatsApp to confirm your order.");
+      window.open(`https://wa.me/917880506945?text=${encodeURIComponent(message)}`);
+    }
+  </script></body>
+</html>
